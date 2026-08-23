@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas de Ciências</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF2EA;
+    --paper2:#E3E9DE;
+    --card:#FFFFFF;
+    --ink:#1F2B22;
+    --ink-soft:#55645A;
+    --line:rgba(31,43,34,0.14);
+    --line-strong:rgba(31,43,34,0.28);
+    --f1:#B4502B;
+    --f2:#7C6B3F;
+    --bio:#3F7D5C;
+    --fis:#2F5F8A;
+    --quim:#B6752A;
+    --ok:#3F7D5C;
+    --bad:#A6402E;
+    --font-display:'Spectral', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--f1);color:#fff;}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(238,242,234,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .wordmark{display:flex;flex-direction:column;line-height:1.1;}
+  .wordmark .name{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:0.2px;}
+  .wordmark .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px;}
+  #profileBtn{
+    display:flex;align-items:center;gap:9px;
+    background:var(--card);border:1px solid var(--line-strong);
+    border-radius:99px;padding:6px 14px 6px 8px;cursor:pointer;
+    font-size:13px;color:var(--ink);transition:box-shadow .15s ease, transform .15s ease;
+  }
+  #profileBtn:hover{box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+  #profileBtn .avatar{
+    width:24px;height:24px;border-radius:50%;background:var(--f1);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, label:focus-within{
+    outline:2px solid var(--f1); outline-offset:2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 28px 34px;max-width:900px;}
+  .hero h1{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(30px, 4.6vw, 50px);margin:0 0 14px;letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--f1);}
+  .hero p.lede{font-size:16px;color:var(--ink-soft);max-width:560px;margin:0 0 22px;}
+  .stats-row{
+    display:flex;flex-wrap:wrap;gap:22px;
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  .stats-row b{display:block;font-family:var(--font-display);font-size:22px;color:var(--ink);font-weight:600;}
+  .hero .jump{
+    display:inline-block;margin-top:22px;font-family:var(--font-mono);font-size:12px;
+    text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;
+  }
+
+  /* ---------- strata (main nav) ---------- */
+  #strata{border-top:1px solid var(--line-strong);}
+  .stratum{
+    padding:26px 28px;border-bottom:1px solid var(--line);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 7px);
+  }
+  .stratum-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .stratum-head .bar{width:10px;height:10px;border-radius:2px;flex:none;}
+  .stratum-head h2{font-family:var(--font-display);font-size:19px;margin:0;font-weight:600;}
+  .stratum-head span.range{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+  .subject-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap;}
+  .subject-row .subject-label{
+    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    width:74px;flex:none;color:var(--ink-soft);
+  }
+  .cell-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .grade-cell{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;
+    padding:9px 13px;cursor:pointer;min-width:78px;text-align:left;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .grade-cell:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(31,43,34,0.12);}
+  .grade-cell .code{display:block;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);}
+  .grade-cell .lbl{display:block;font-family:var(--font-display);font-size:15px;font-weight:600;margin-top:2px;}
+  .grade-cell.empty{background:transparent;border-style:dashed;opacity:.62;}
+  .grade-cell.empty .lbl{font-weight:500;}
+  .grade-cell.has-content{border-left-width:4px;}
+  .grade-cell .soon{display:block;font-family:var(--font-mono);font-size:9px;margin-top:3px;color:var(--ink-soft);}
+  .grade-cell .ring{margin-top:6px;}
+
+  .ring{position:relative;width:30px;height:30px;border-radius:50%;
+    background:conic-gradient(var(--accent, var(--f1)) calc(var(--pct,0)*1%), var(--line) 0);
+    display:grid;place-items:center;}
+  .ring::before{content:"";position:absolute;inset:3px;background:var(--card);border-radius:50%;}
+  .ring span{position:relative;z-index:1;font-family:var(--font-mono);font-size:8px;color:var(--ink);}
+
+  /* ---------- panel (grade / topic content) ---------- */
+  #panel{padding:30px 28px 80px;max-width:900px;}
+  .empty-panel{color:var(--ink-soft);font-family:var(--font-mono);font-size:12.5px;padding:20px 0;}
+  .crumb{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);margin-bottom:6px;}
+  .crumb button{background:none;border:none;color:var(--ink-soft);cursor:pointer;padding:0;text-decoration:underline;font-family:var(--font-mono);font-size:11px;}
+  .panel-title{font-family:var(--font-display);font-size:28px;font-weight:700;margin:2px 0 4px;}
+  .panel-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:22px;}
+  .notice{
+    background:var(--paper2);border:1px dashed var(--line-strong);border-radius:8px;
+    padding:12px 16px;font-size:13px;color:var(--ink-soft);margin-bottom:20px;
+  }
+  .topic-list{display:flex;flex-direction:column;gap:10px;}
+  .unit-head{
+    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-soft);margin:22px 0 2px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .unit-head:first-child{margin-top:0;padding-top:0;border-top:none;}
+  .topic-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    cursor:pointer;transition:box-shadow .12s ease, transform .12s ease;
+  }
+  .topic-card.locked{cursor:default;opacity:.65;}
+  .topic-card:not(.locked):hover{box-shadow:0 6px 16px rgba(31,43,34,0.10);transform:translateY(-1px);}
+  .topic-card .meta .code{font-family:var(--font-mono);font-size:10px;color:var(--accent,var(--f1));display:block;letter-spacing:.04em;}
+  .topic-card .meta .title{font-family:var(--font-display);font-size:17px;font-weight:600;margin-top:2px;}
+  .status-chip{font-family:var(--font-mono);font-size:10px;padding:4px 9px;border-radius:99px;flex:none;white-space:nowrap;}
+  .status-chip.done{background:rgba(63,125,92,0.14);color:var(--ok);}
+  .status-chip.todo{background:var(--paper2);color:var(--ink-soft);}
+  .status-chip.soon{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-soft);}
+
+  .lesson-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-bottom:26px;}
+  .lesson-box p{font-size:15.5px;margin:0 0 14px;}
+  .lesson-box p:last-child{margin-bottom:0;}
+
+  .quiz-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;}
+  .quiz-box h3{font-family:var(--font-display);font-size:19px;margin:0 0 4px;}
+  .quiz-box .quiz-intro{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;font-family:var(--font-mono);}
+  .question{border-top:1px solid var(--line);padding:18px 0;}
+  .question:first-of-type{border-top:none;padding-top:4px;}
+  .question p.q{font-size:15px;font-weight:600;margin:0 0 10px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:7px;
+    cursor:pointer;font-size:14px;margin-bottom:4px;border:1px solid transparent;
+  }
+  .opt:hover{background:var(--paper2);}
+  .opt input{margin-top:3px;}
+  .opt.correct{background:rgba(63,125,92,0.12);border-color:var(--ok);}
+  .opt.incorrect{background:rgba(166,64,46,0.10);border-color:var(--bad);}
+  .explain{display:none;margin-top:8px;font-size:13px;color:var(--ink-soft);background:var(--paper2);border-radius:7px;padding:10px 12px;}
+  .explain.show{display:block;}
+  .quiz-actions{display:flex;align-items:center;gap:14px;margin-top:16px;}
+  .btn{
+    font-family:var(--font-mono);font-size:12.5px;background:var(--ink);color:var(--paper);
+    border:none;border-radius:7px;padding:11px 18px;cursor:pointer;letter-spacing:.02em;
+  }
+  .btn:hover{opacity:.88;}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong);}
+  .score-line{font-family:var(--font-mono);font-size:13px;}
+
+  .exlist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-top:20px;}
+  .exlist h3{font-family:var(--font-display);font-size:19px;margin:0 0 4px;}
+  .exlist .quiz-intro{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;font-family:var(--font-mono);}
+  .exlist .group-label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:18px 0 4px;}
+  .exlist .group-label:first-of-type{margin-top:14px;}
+  .ex-item{border-top:1px solid var(--line);padding:16px 0;}
+  .ex-item:first-of-type{border-top:none;}
+  .ex-q{font-size:14.5px;font-weight:600;margin:0 0 8px;}
+  .ex-opts{margin-bottom:10px;}
+  .ex-opt{font-size:13.5px;color:var(--ink-soft);padding:3px 0 3px 4px;}
+  .reveal-btn{font-family:var(--font-mono);font-size:11.5px;background:transparent;border:1px solid var(--line-strong);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink-soft);}
+  .reveal-btn:hover{background:var(--paper2);}
+  .reveal-content{display:none;margin-top:10px;font-size:13.5px;background:var(--paper2);border-radius:7px;padding:10px 12px;color:var(--ink);}
+  .reveal-content.show{display:block;}
+
+  footer{padding:30px 28px 50px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);border-top:1px solid var(--line);}
+
+  /* ---------- modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(31,43,34,0.45);
+    display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.hidden{display:none;}
+  .modal{background:var(--card);border-radius:14px;padding:26px;width:100%;max-width:340px;}
+  .modal h3{font-family:var(--font-display);margin:0 0 14px;font-size:19px;}
+  .profile-item{
+    display:flex;align-items:center;justify-content:space-between;padding:10px 12px;
+    border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;font-size:14px;
+  }
+  .profile-item:hover{background:var(--paper2);}
+  .profile-item.active{border-color:var(--f1);}
+  .new-profile{display:flex;gap:8px;margin-top:14px;}
+  .new-profile input{
+    flex:1;padding:9px 10px;border:1px solid var(--line-strong);border-radius:7px;font-family:var(--font-body);font-size:13px;
+  }
+  .modal-close{background:none;border:none;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);cursor:pointer;margin-top:14px;display:block;}
+
+  @media (max-width:640px){
+    .site-header{padding:12px 16px;}
+    .hero{padding:38px 16px 26px;}
+    .stratum{padding:20px 16px;}
+    #panel{padding:24px 16px 60px;}
+    .subject-row{flex-direction:column;align-items:flex-start;gap:8px;}
+    .subject-row .subject-label{width:auto;}
+    .lesson-box,.quiz-box{padding:18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wordmark">
+    <span class="name">Atlas de Ciências</span>
+    <span class="tag">Fundamental I → Médio</span>
+  </div>
+  <button id="profileBtn"><span class="avatar" id="avatarLetter">·</span><span id="profileName">carregando…</span> ▾</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Um mapa de tudo que a <em>Ciência</em> já explicou.</h1>
+    <p class="lede">Do 1º ano do Fundamental à 3ª série do Ensino Médio, organizado em camadas — quanto mais fundo você desce, mais especializado fica o conteúdo.</p>
+    <div class="stats-row" id="statsRow"></div>
+    <a class="jump" href="#strata">ver o mapa completo ↓</a>
+  </section>
+
+  <section id="strata"></section>
+
+  <section id="panel">
+    <div class="empty-panel">← escolha uma série no mapa acima para começar.</div>
+  </section>
+</main>
+
+<footer>ATLAS DE CIÊNCIAS · uso pessoal de estudo · progresso salvo automaticamente por perfil</footer>
+
+<div class="modal-overlay hidden" id="profileModal">
+  <div class="modal">
+    <h3>Quem está estudando?</h3>
+    <div id="profileList"></div>
+    <div class="new-profile">
+      <input id="newProfileInput" type="text" placeholder="novo perfil…" maxlength="24">
+      <button class="btn" id="addProfileBtn">+</button>
+    </div>
+    <button class="modal-close" id="closeModalBtn">fechar</button>
+  </div>
+</div>
+
+<script>
+/* ============================= CURRICULUM DATA ============================= */
+function s(titles){ return titles.map(title => ({title})); }
+
+const CURRICULUM = {
+  f1:{
+    label:'Fundamental I — Anos Iniciais',
+    range:'1º ao 5º ano',
+    accentVar:'--f1',
+    grades:[
+      {id:'f1-1', label:'1º ano', topics: s([
+        'O corpo humano e os sentidos',
+        'Seres vivos: plantas e animais ao redor',
+        'Materiais e suas propriedades',
+        'O ambiente em que vivemos'
+      ])},
+      {id:'f1-2', label:'2º ano', topics: s([
+        'Plantas: partes e crescimento',
+        'Animais: características e hábitos',
+        'Água: usos e cuidados',
+        'Corpo humano: crescimento e cuidados'
+      ])},
+      {id:'f1-3', label:'3º ano', topics: s([
+        'Animais vertebrados e invertebrados',
+        'Plantas: fotossíntese e reprodução',
+        'Misturas e transformações de materiais',
+        'Movimento e posição dos objetos'
+      ])},
+      {id:'f1-4', label:'4º ano', topics: s([
+        'Cadeias e teias alimentares',
+        'Microrganismos e saúde',
+        'Misturas homogêneas e heterogêneas',
+        'Forças e movimento',
+        'Pontos cardeais e observação do céu'
+      ])},
+      {id:'f1-5', label:'5º ano', topics:[
+        {
+          title:'Nutrição e transformação dos alimentos no corpo',
+          lesson:`<p>A digestão começa na boca, onde os dentes trituram o alimento e a saliva inicia sua transformação química. O bolo alimentar desce pelo esôfago até o estômago, onde o suco gástrico continua a quebrar as moléculas maiores em partes menores.</p>
+          <p>No intestino delgado ocorre a maior parte da absorção de nutrientes: eles passam para o sangue e são distribuídos para todo o corpo. O que não é aproveitado segue para o intestino grosso, onde a água é reabsorvida e o restante forma as fezes.</p>
+          <p>Os alimentos costumam ser divididos em três grupos: energéticos (como arroz e massas, que dão energia), construtores (como carnes, ovos e leite, que ajudam a formar e reparar tecidos) e reguladores (frutas e verduras, ricas em vitaminas e fibras). Uma alimentação equilibrada combina os três grupos.</p>`,
+          quiz:[
+            {q:'Onde começa a digestão dos alimentos?', opts:['Estômago','Boca','Intestino delgado','Esôfago'], correct:1, exp:'A digestão começa na boca, com a mastigação e a ação da saliva sobre o alimento.'},
+            {q:'Qual órgão é responsável por absorver a maior parte dos nutrientes dos alimentos?', opts:['Estômago','Intestino grosso','Intestino delgado','Fígado'], correct:2, exp:'É no intestino delgado que a maior parte dos nutrientes passa para o sangue.'},
+            {q:'Os alimentos construtores, como carnes, ovos e leite, são importantes principalmente para:', opts:['Fornecer energia rápida','Regular o funcionamento do corpo','Formar e reparar tecidos do corpo','Hidratar o organismo'], correct:2, exp:'Alimentos construtores fornecem proteínas usadas para formar e reparar músculos e outros tecidos.'}
+          ]
+        },
+        {
+          title:'Microrganismos: bactérias, fungos e vírus',
+          lesson:`<p>Microrganismos são seres tão pequenos que só podem ser vistos com o auxílio de um microscópio. Eles estão em praticamente todos os lugares: no ar, na água, no solo e até dentro do nosso corpo.</p>
+          <p>As bactérias podem ser úteis, como as que vivem no nosso intestino e ajudam na digestão, ou causar doenças. Os fungos incluem os bolores, as leveduras (usadas para fazer pão e alguns queijos) e os cogumelos. Já os vírus não são formados por células: eles precisam invadir uma célula viva para conseguir se multiplicar, e é por isso que causam doenças como a gripe e o resfriado.</p>
+          <p>Hábitos simples, como lavar as mãos com frequência e manter a vacinação em dia, ajudam a evitar que microrganismos causadores de doenças se espalhem.</p>`,
+          quiz:[
+            {q:'Os microrganismos só podem ser vistos:', opts:['A olho nu','Com uma lupa comum','Com microscópio','Com telescópio'], correct:2, exp:'Por serem extremamente pequenos, os microrganismos exigem microscópio para serem observados.'},
+            {q:'Qual microrganismo não é formado por células e precisa invadir outra célula para se multiplicar?', opts:['Bactéria','Fungo','Vírus','Levedura'], correct:2, exp:'O vírus não tem estrutura celular própria; depende de uma célula hospedeira para se reproduzir.'},
+            {q:'Lavar as mãos regularmente ajuda a prevenir doenças porque:', opts:['Aumenta a temperatura corporal','Remove microrganismos que podem causar infecções','Fortalece os ossos','Melhora a digestão'], correct:1, exp:'A lavagem das mãos remove microrganismos presentes na pele, reduzindo o risco de infecções.'}
+          ]
+        },
+        {
+          title:'O ciclo da água e os fenômenos naturais',
+          lesson:`<p>A água do planeta está sempre em movimento em um grande ciclo. O calor do Sol faz a água de rios, lagos e oceanos evaporar, transformando-se em vapor que sobe para a atmosfera.</p>
+          <p>Ao subir, o vapor esfria e se condensa, formando as nuvens. Quando as gotículas ficam grandes e pesadas demais, caem como chuva, granizo ou neve — esse processo é chamado de precipitação. Parte dessa água infiltra no solo e abastece os lençóis subterrâneos, e parte escoa pela superfície até voltar para rios e oceanos, reiniciando o ciclo.</p>
+          <p>Esse ciclo contínuo é responsável por diversos fenômenos naturais que observamos no dia a dia, como chuvas, neblina e orvalho.</p>`,
+          quiz:[
+            {q:'O processo em que a água líquida se transforma em vapor por causa do calor do Sol é chamado de:', opts:['Condensação','Evaporação','Precipitação','Infiltração'], correct:1, exp:'A evaporação é a passagem da água do estado líquido para o gasoso pela ação do calor.'},
+            {q:'As nuvens se formam principalmente por meio de:', opts:['Evaporação','Condensação do vapor de água','Precipitação','Congelamento direto do mar'], correct:1, exp:'O vapor de água, ao subir e esfriar, se condensa formando pequenas gotas que compõem as nuvens.'},
+            {q:'A principal fonte de energia que movimenta o ciclo da água é:', opts:['O vento','A Lua','O Sol','Os vulcões'], correct:2, exp:'É o calor do Sol que provoca a evaporação, dando início ao ciclo da água.'}
+          ]
+        },
+        {
+          title:'O Sistema Solar: Sol, Terra e Lua',
+          lesson:`<p>O Sol é uma estrela que fica no centro do Sistema Solar, e é ao redor dele que a Terra e os demais planetas giram. Essa volta completa em torno do Sol é chamada de translação, e na Terra ela dura cerca de 365 dias — um ano.</p>
+          <p>Além de girar ao redor do Sol, a Terra também gira em torno de si mesma, em um movimento chamado rotação, que dura aproximadamente 24 horas e é responsável pela sucessão dos dias e das noites.</p>
+          <p>A Lua é o satélite natural da Terra: ela gira ao redor do nosso planeta e não possui luz própria — o que vemos é a luz do Sol refletida em sua superfície. Por isso, ao longo do mês, ela parece mudar de formato no céu, o que chamamos de fases da Lua.</p>`,
+          quiz:[
+            {q:'O movimento que a Terra faz em torno de si mesma, responsável pelo dia e pela noite, é chamado de:', opts:['Translação','Rotação','Revolução lunar','Órbita solar'], correct:1, exp:'A rotação é o giro da Terra sobre seu próprio eixo, e completa uma volta a cada 24 horas.'},
+            {q:'O tempo que a Terra leva para dar uma volta completa ao redor do Sol corresponde a:', opts:['Um dia','Um mês','Um ano','Uma estação'], correct:2, exp:'Esse movimento é a translação, e uma volta completa dura cerca de 365 dias — um ano.'},
+            {q:'A Lua é considerada um:', opts:['Planeta','Satélite natural da Terra','Estrela','Asteroide'], correct:1, exp:'A Lua orbita a Terra e é classificada como seu satélite natural.'}
+          ]
+        },
+        {
+          title:'Máquinas simples e uso de energia',
+          lesson:`<p>Máquinas simples são ferramentas que facilitam a realização de tarefas do dia a dia, reduzindo a força necessária para mover ou levantar objetos. Os principais tipos são a alavanca, a polia, o plano inclinado e a roda com eixo.</p>
+          <p>Uma tesoura, por exemplo, funciona como uma alavanca. Uma rampa usada para empurrar uma carga pesada até um caminhão é um plano inclinado. Uma roldana usada para puxar um balde de água de um poço é uma polia.</p>
+          <p>Essas máquinas não criam energia — elas apenas transformam a forma como a energia é aplicada, tornando o trabalho mais fácil. A energia usada para mover essas máquinas pode vir da força muscular, de motores elétricos ou de outras fontes.</p>`,
+          quiz:[
+            {q:'Uma tesoura é um exemplo de qual tipo de máquina simples?', opts:['Roda e eixo','Alavanca','Plano inclinado','Polia'], correct:1, exp:'A tesoura é composta por duas alavancas que se cruzam em um ponto fixo.'},
+            {q:'Uma rampa usada para facilitar a subida de uma carga pesada é um exemplo de:', opts:['Alavanca','Polia','Plano inclinado','Roda e eixo'], correct:2, exp:'A rampa é um plano inclinado, que reduz a força necessária ao aumentar a distância percorrida.'},
+            {q:'As máquinas simples são úteis principalmente porque:', opts:['Criam energia do nada','Facilitam tarefas, reduzindo o esforço necessário','Eliminam totalmente a necessidade de força','Aumentam o peso dos objetos'], correct:1, exp:'Elas não geram energia — apenas tornam mais fácil aplicá-la para realizar um trabalho.'}
+          ]
+        }
+      ]}
+    ]
+  },
+  f2:{
+    label:'Fundamental II — Anos Finais',
+    range:'6º ao 9º ano',
+    accentVar:'--f2',
+    grades:[
+      {id:'f2-1', label:'6º ano', units:[
+        {title:'Unidade 1 — Um ambiente dinâmico', topics: [
+          {
+            title:'Tema 1 — A vida na Terra',
+            lesson:`<p>A Terra não é uma bola sólida e uniforme. Para entender como a vida é possível aqui, os cientistas costumam dividir a parte externa do planeta em quatro grandes regiões, que interagem o tempo todo: a litosfera, a hidrosfera, a atmosfera e a biosfera.</p>
+            <p>A <strong>litosfera</strong> é a camada sólida mais externa, formada por rochas e pelo solo que se forma a partir da decomposição delas ao longo de milhões de anos. É nela que estão os continentes, as montanhas e o fundo dos oceanos, além dos recursos minerais que usamos no dia a dia e do solo onde se pratica a agricultura.</p>
+            <p>A <strong>hidrosfera</strong> reúne toda a água do planeta, em suas várias formas: oceanos e mares (a maior parte, com bastante sal), rios, lagos, água armazenada no subsolo, geleiras e o vapor de água presente no ar. Cerca de 70% da superfície terrestre é coberta por água, mas a maior parte é salgada ou está congelada — a água doce disponível para consumo é uma fração pequena desse total. A hidrosfera ajuda a regular a temperatura do planeta e é indispensável para os seres vivos.</p>
+            <p>A <strong>atmosfera</strong> é a camada de gases que envolve a Terra. Ela é formada principalmente por nitrogênio (cerca de 78%) e oxigênio (cerca de 21%), além de gás carbônico, vapor de água e ozônio em menores quantidades. Graças a ela, os seres vivos conseguem respirar, o planeta fica protegido do excesso de radiação solar, a temperatura se mantém em níveis adequados e ocorrem fenômenos como vento, chuva e formação de nuvens.</p>
+            <p>Já a <strong>biosfera</strong> não é bem uma camada separada: é o conjunto de todos os seres vivos somado às partes da litosfera, da hidrosfera e da atmosfera onde eles conseguem viver. A maior parte da vida se concentra perto do nível do mar, onde as condições são mais favoráveis, mas alguns seres vivos resistem em ambientes extremos — como aves que voam a mais de 8 km de altitude, onde o ar é rarefeito, ou peixes que habitam o fundo do oceano, sob pressões altíssimas.</p>
+            <p>Essas quatro regiões estão sempre interligadas. O ciclo da água é um bom exemplo: a água dos oceanos evapora, forma nuvens na atmosfera, cai como chuva sobre a litosfera e é usada pelos seres vivos da biosfera, antes de voltar aos rios e mares e reiniciar o processo.</p>
+            <p>Até onde sabemos, a Terra é o único planeta capaz de abrigar vida — e isso não é acaso. Ela reúne, ao mesmo tempo, uma atmosfera com oxigênio e uma camada de ozônio protetora, uma temperatura média estável (cerca de 15 °C, bem diferente dos mais de 400 °C durante o dia e menos de −170 °C à noite registrados em Mercúrio) e grande quantidade de água em estado líquido — algo que não foi confirmado na superfície de nenhum outro planeta do Sistema Solar. É essa combinação específica de fatores que torna nosso planeta especial.</p>`,
+            quiz:[
+              {q:'Qual é a camada sólida da Terra, formada por rochas e solo?', opts:['Hidrosfera','Atmosfera','Litosfera','Biosfera'], correct:2, exp:'A litosfera é a camada sólida externa do planeta, formada por rochas e pelo solo resultante de sua decomposição.'},
+              {q:'Os gases mais abundantes na atmosfera terrestre são:', opts:['Oxigênio e gás carbônico','Nitrogênio e oxigênio','Vapor de água e ozônio','Nitrogênio e hidrogênio'], correct:1, exp:'A atmosfera é composta principalmente por nitrogênio (cerca de 78%) e oxigênio (cerca de 21%).'},
+              {q:'A biosfera é formada por:', opts:['Apenas pelos oceanos e mares','Apenas pela camada de gases que envolve a Terra','O conjunto dos seres vivos e dos ambientes que eles ocupam','Apenas pelas rochas e minerais do planeta'], correct:2, exp:'A biosfera resulta da integração entre litosfera, hidrosfera e atmosfera nas regiões onde há vida.'}
+            ],
+            exercises:{
+              objetivas:[
+                {q:'Qual das camadas corresponde ao conjunto de toda a água do planeta, incluindo oceanos, rios, geleiras e vapor de água?', opts:['Litosfera','Hidrosfera','Atmosfera','Biosfera'], correct:1, exp:'A hidrosfera reúne a água em todas as suas formas e localizações no planeta.'},
+                {q:'Cerca de que porcentagem da superfície da Terra é coberta por água?', opts:['30%','50%','70%','90%'], correct:2, exp:'Aproximadamente 70% da superfície terrestre é coberta por água, embora a maior parte seja salgada ou esteja congelada.'},
+                {q:'Em comparação com outros planetas do Sistema Solar, um dos fatores que tornam a Terra especial e capaz de abrigar vida é:', opts:['A ausência total de atmosfera','A presença abundante de água em estado líquido','As temperaturas extremas e instáveis','A inexistência de qualquer camada protetora'], correct:1, exp:'A grande quantidade de água líquida na Terra é um diferencial em relação aos demais planetas conhecidos.'},
+                {q:'A camada de ozônio presente na atmosfera terrestre tem a função principal de:', opts:['Aumentar a quantidade de chuva','Absorver parte da radiação ultravioleta do Sol','Produzir oxigênio para os seres vivos','Resfriar a superfície do planeta'], correct:1, exp:'O ozônio absorve parte da radiação ultravioleta, protegendo os seres vivos de seus efeitos nocivos.'}
+              ],
+              discursivas:[
+                {q:'Explique, com suas próprias palavras, por que a litosfera, a hidrosfera, a atmosfera e a biosfera não podem ser consideradas camadas isoladas. Use um exemplo para justificar sua resposta.', answer:'Uma boa resposta deve explicar que as quatro camadas interagem constantemente, trocando matéria e energia entre si, e usar o ciclo da água como exemplo: a água evapora dos oceanos (hidrosfera), forma nuvens na atmosfera, precipita sobre o solo (litosfera) e é aproveitada pelos seres vivos (biosfera), antes de retornar aos rios e mares.'},
+                {q:'Cite dois exemplos de seres vivos que habitam ambientes extremos da biosfera e explique, de forma simples, por que esses ambientes são considerados desafiadores.', answer:'Espera-se a citação de uma ave capaz de voar em grandes altitudes (onde o ar é rarefeito e há pouco oxigênio disponível) e de um peixe que vive em grandes profundidades do oceano (onde a pressão da água é muito alta), destacando que ambos possuem características do corpo que os ajudam a resistir a essas condições extremas.'},
+                {q:'Compare a temperatura média da Terra com a de Mercúrio e explique por que a estabilidade da temperatura é importante para a existência de vida.', answer:'A resposta deve indicar que a Terra tem temperatura média estável, próxima de 15 °C, enquanto Mercúrio varia entre mais de 400 °C de dia e menos de −170 °C à noite. Deve explicar que grandes variações de temperatura dificultam ou impedem reações químicas estáveis necessárias à vida, enquanto uma temperatura mais constante favorece sua manutenção.'},
+                {q:'Considerando a atmosfera, a temperatura e a presença de água líquida, explique por que a Terra é, até o momento, o único planeta conhecido capaz de abrigar vida.', answer:'Uma resposta completa deve relacionar os três fatores: uma atmosfera com oxigênio e camada de ozônio protetora, uma temperatura média estável adequada a reações químicas da vida, e grande quantidade de água líquida disponível — combinação que não foi confirmada em nenhum outro planeta do Sistema Solar até hoje.'}
+              ]
+            }
+          },
+          'Tema 2 — O ecossistema',
+          'Tema 3 — Obtenção de alimentos',
+          'Tema 4 — Relações alimentares nos ecossistemas'
+        ].map(t => typeof t === 'string' ? {title:t} : t)},
+        {title:'Unidade 2 — O planeta Terra', topics: s([
+          'Tema 1 — A formação da Terra',
+          'Tema 2 — O formato da Terra',
+          'Tema 3 — O interior da Terra',
+          'Tema 4 — A atmosfera terrestre'
+        ])},
+        {title:'Unidade 3 — A água', topics: s([
+          'Tema 1 — Estados físicos da água',
+          'Tema 2 — A água nos seres vivos e na Terra',
+          'Tema 3 — A origem da água no planeta e o ciclo hidrológico',
+          'Tema 4 — A capacidade de dissolução da água',
+          'Tema 5 — O tratamento da água',
+          'Tema 6 — A contaminação da água'
+        ])},
+        {title:'Unidade 4 — A crosta terrestre', topics: s([
+          'Tema 1 — A composição da crosta terrestre',
+          'Tema 2 — Tipos de rocha',
+          'Tema 3 — O solo',
+          'Tema 4 — Degradação e conservação do solo'
+        ])},
+        {title:'Unidade 5 — De olho no céu', topics: s([
+          'Tema 1 — O estudo do céu',
+          'Tema 2 — Pontos de referência na Astronomia',
+          'Tema 3 — O Sol e as sombras',
+          'Tema 4 — A rotação da Terra',
+          'Tema 5 — A translação da Terra',
+          'Tema 6 — A Terra no espaço'
+        ])},
+        {title:'Unidade 6 — Os materiais', topics: s([
+          'Tema 1 — Características gerais dos materiais',
+          'Tema 2 — Estados físicos dos materiais',
+          'Tema 3 — Transformações dos materiais',
+          'Tema 4 — Materiais de origem natural e materiais sintéticos'
+        ])},
+        {title:'Unidade 7 — Vida, célula e sistema nervoso humano', topics: s([
+          'Tema 1 — As células',
+          'Tema 2 — Níveis de organização dos seres vivos',
+          'Tema 3 — O sistema nervoso humano',
+          'Tema 4 — Coordenação nervosa',
+          'Tema 5 — As drogas'
+        ])},
+        {title:'Unidade 8 — Os sentidos e os movimentos', topics: s([
+          'Tema 1 — Tato, gustação e olfato',
+          'Tema 2 — Visão',
+          'Tema 3 — Audição',
+          'Tema 4 — Sistema esquelético',
+          'Tema 5 — Sistema muscular'
+        ])}
+      ]},
+      {id:'f2-2', label:'7º ano', topics: s([
+        'Máquinas, energia e trabalho',
+        'Ecossistemas e biomas brasileiros',
+        'História geológica da Terra',
+        'Calor e temperatura'
+      ])},
+      {id:'f2-3', label:'8º ano', topics: s([
+        'Corpo humano: sistemas e integração',
+        'Saúde e reprodução humana',
+        'Som e luz: fenômenos ondulatórios',
+        'Fontes e transformação de energia'
+      ])},
+      {id:'f2-4', label:'9º ano', topics: s([
+        'Estrutura da matéria: átomos e tabela periódica',
+        'Ligações químicas e reações',
+        'Eletricidade e magnetismo',
+        'Genética e hereditariedade',
+        'Gravitação e o Universo'
+      ])}
+    ]
+  },
+  medio:{
+    label:'Ensino Médio',
+    subjects:[
+      {
+        key:'bio', label:'Biologia', accentVar:'--bio',
+        grades:[
+          {id:'med-bio-1', label:'1ª série', topics:[
+            {
+              title:'Origem e características da vida',
+              lesson:`<p>Uma das explicações científicas mais aceitas para o surgimento da vida é a teoria da evolução química, proposta por Oparin e Haldane: moléculas orgânicas simples presentes na atmosfera primitiva teriam se combinado ao longo de milhões de anos, formando compostos cada vez mais complexos, até surgirem as primeiras estruturas capazes de se reproduzir.</p>
+              <p>Independentemente da origem, todos os seres vivos compartilham um conjunto de características: organização celular, metabolismo (conjunto de reações químicas que mantêm a vida), homeostase (capacidade de manter o ambiente interno estável), crescimento e desenvolvimento, reprodução, resposta a estímulos do ambiente e capacidade de evoluir e se adaptar ao longo de gerações.</p>
+              <p>Esse conjunto de características é o que permite diferenciar um ser vivo de um objeto inanimado, mesmo quando ambos compartilham propriedades físicas ou químicas semelhantes.</p>`,
+              quiz:[
+                {q:'A teoria que propõe que moléculas orgânicas simples se combinaram na atmosfera primitiva, formando compostos cada vez mais complexos até surgir a vida, é conhecida como:', opts:['Geração espontânea','Panspermia','Evolução química (Oparin-Haldane)','Criacionismo'], correct:2, exp:'A teoria de Oparin-Haldane propõe essa formação gradual de moléculas complexas a partir de compostos simples.'},
+                {q:'Qual das características abaixo não é comum a todos os seres vivos?', opts:['Organização celular','Capacidade de realizar fotossíntese','Metabolismo','Reprodução'], correct:1, exp:'A fotossíntese é exclusiva de organismos que possuem clorofila ou pigmentos semelhantes, como plantas e algas — não é uma característica universal dos seres vivos.'},
+                {q:'A capacidade de um organismo manter seu ambiente interno relativamente estável é chamada de:', opts:['Homeostase','Metabolismo','Adaptação','Reprodução'], correct:0, exp:'Homeostase é o equilíbrio dinâmico que o organismo mantém internamente, mesmo diante de variações do ambiente externo.'}
+              ]
+            },
+            {
+              title:'A célula: estrutura e funcionamento',
+              lesson:`<p>Todos os seres vivos são formados por células, que podem ser de dois tipos principais: procariontes, mais simples e sem núcleo organizado (como as bactérias), e eucariontes, com núcleo delimitado por uma membrana (como as células animais, vegetais e de fungos).</p>
+              <p>Em uma célula eucarionte típica, a membrana plasmática controla a entrada e saída de substâncias; o citoplasma abriga as organelas; o núcleo guarda o material genético (DNA). Entre as principais organelas estão as mitocôndrias, responsáveis pela produção de energia (ATP); os ribossomos, que produzem proteínas; e o complexo de Golgi, que embala e distribui substâncias.</p>
+              <p>Células vegetais possuem estruturas ausentes nas células animais, como a parede celular (que dá rigidez) e os cloroplastos (onde ocorre a fotossíntese), além de um grande vacúolo central.</p>`,
+              quiz:[
+                {q:'A principal diferença entre células procariontes e eucariontes é:', opts:['O tamanho da célula','A presença de núcleo organizado','A existência de membrana plasmática','A capacidade de se reproduzir'], correct:1, exp:'Células eucariontes possuem núcleo delimitado por membrana; procariontes não.'},
+                {q:'A organela responsável pela produção de energia (ATP) na célula é:', opts:['Ribossomo','Complexo de Golgi','Mitocôndria','Retículo endoplasmático'], correct:2, exp:'As mitocôndrias realizam a respiração celular, processo que produz a maior parte do ATP usado pela célula.'},
+                {q:'Estruturas presentes na célula vegetal, mas ausentes na célula animal, incluem:', opts:['Núcleo e citoplasma','Parede celular e cloroplastos','Membrana plasmática e ribossomos','Mitocôndrias e lisossomos'], correct:1, exp:'A parede celular e os cloroplastos são características exclusivas das células vegetais entre essas opções.'}
+              ]
+            },
+            {
+              title:'Bioquímica celular: água, carboidratos, lipídios e proteínas',
+              lesson:`<p>As células são formadas por moléculas essenciais à vida. A água é a substância mais abundante nos seres vivos: atua como solvente universal, participa de reações químicas e ajuda a regular a temperatura do corpo.</p>
+              <p>Os carboidratos, como a glicose e o amido, são a principal fonte de energia rápida para as células. Os lipídios funcionam como reserva de energia de longo prazo e são componentes fundamentais das membranas celulares. As proteínas têm funções muito variadas: formam estruturas do corpo (como músculos), atuam como enzimas que aceleram reações químicas e participam do transporte de substâncias.</p>
+              <p>Já os ácidos nucleicos, DNA e RNA, são responsáveis por armazenar e transmitir a informação genética — o "manual de instruções" que orienta o funcionamento de cada célula.</p>`,
+              quiz:[
+                {q:'A biomolécula que atua como a principal fonte rápida de energia para as células é:', opts:['Proteína','Carboidrato','Lipídio','Ácido nucleico'], correct:1, exp:'Carboidratos como a glicose são metabolizados rapidamente para fornecer energia às células.'},
+                {q:'As proteínas desempenham diversas funções no organismo, exceto:', opts:['Atuar como enzimas','Formar estruturas como músculos','Armazenar informação genética','Realizar transporte de substâncias'], correct:2, exp:'Armazenar informação genética é função dos ácidos nucleicos (DNA e RNA), não das proteínas.'},
+                {q:'A água é essencial para os seres vivos principalmente por ser:', opts:['Uma fonte de energia','Um excelente solvente e reguladora de temperatura','Um tipo de proteína','Um pigmento fotossintetizante'], correct:1, exp:'A água dissolve diversas substâncias e ajuda a manter a temperatura corporal estável.'}
+              ]
+            },
+            {
+              title:'Classificação dos seres vivos: os grandes reinos',
+              lesson:`<p>Para organizar a enorme diversidade de seres vivos, os cientistas os agrupam em grandes categorias chamadas reinos. Os principais são: Monera (organismos procariontes, como as bactérias), Protista (organismos eucariontes simples, como protozoários e algas), Fungi (fungos, como bolores, leveduras e cogumelos), Plantae (plantas) e Animalia (animais).</p>
+              <p>Além dos reinos, cada espécie recebe um nome científico próprio, formado por dois termos — o gênero e o epíteto específico —, sistema conhecido como nomenclatura binomial, criado pelo naturalista sueco Carl Linnaeus (Lineu) no século XVIII. Esse sistema permite identificar qualquer espécie de forma única, independentemente do idioma ou da região.</p>`,
+              quiz:[
+                {q:'As bactérias são classificadas no reino:', opts:['Protista','Fungi','Monera','Plantae'], correct:2, exp:'Bactérias são organismos procariontes, agrupados no reino Monera.'},
+                {q:'O sistema de nomenclatura binomial, que dá a cada espécie um nome de dois termos, foi criado por:', opts:['Charles Darwin','Carl Linnaeus (Lineu)','Gregor Mendel','Louis Pasteur'], correct:1, exp:'Lineu desenvolveu o sistema binomial de classificação no século XVIII, ainda usado hoje.'},
+                {q:'Cogumelos e bolores pertencem ao reino:', opts:['Plantae','Animalia','Protista','Fungi'], correct:3, exp:'Cogumelos e bolores são fungos, agrupados no reino Fungi.'}
+              ]
+            },
+            {
+              title:'Introdução à ecologia: cadeias e teias alimentares',
+              lesson:`<p>Nos ecossistemas, a energia passa de um organismo para outro através da alimentação. Os produtores, como plantas e algas, são capazes de produzir seu próprio alimento por meio da fotossíntese. Os consumidores primários se alimentam dos produtores (são os herbívoros), enquanto os consumidores secundários e terciários se alimentam de outros consumidores (são os carnívoros e onívoros).</p>
+              <p>Os decompositores, como fungos e certas bactérias, têm papel fundamental: eles quebram a matéria orgânica de organismos mortos, devolvendo nutrientes ao solo e permitindo que o ciclo continue.</p>
+              <p>Uma cadeia alimentar representa um único caminho de transferência de energia, mas na natureza existem diversas cadeias interligadas, formando uma teia alimentar — uma representação mais realista das relações entre os seres vivos de um ecossistema.</p>`,
+              quiz:[
+                {q:'Os organismos capazes de produzir seu próprio alimento através da fotossíntese são chamados de:', opts:['Consumidores primários','Produtores','Decompositores','Consumidores secundários'], correct:1, exp:'Produtores, como plantas e algas, realizam fotossíntese e formam a base das cadeias alimentares.'},
+                {q:'Os decompositores têm um papel fundamental no ecossistema porque:', opts:['Produzem oxigênio em grande quantidade','Reciclam a matéria orgânica, devolvendo nutrientes ao ambiente','Caçam outros animais para se alimentar','Realizam fotossíntese'], correct:1, exp:'Ao decompor restos orgânicos, esses organismos liberam nutrientes que voltam a ser usados pelos produtores.'},
+                {q:'Uma teia alimentar é mais representativa da natureza do que uma cadeia alimentar simples porque:', opts:['Mostra apenas um caminho de energia','Representa as diversas interconexões entre diferentes cadeias alimentares','Não inclui decompositores','É mais fácil de entender'], correct:1, exp:'A teia alimentar mostra as múltiplas relações entre organismos, mais próximas da complexidade real dos ecossistemas.'}
+              ]
+            }
+          ]},
+          {id:'med-bio-2', label:'2ª série', topics: s([
+            'Histologia: tecidos animais e vegetais',
+            'Fisiologia humana: sistemas do corpo',
+            'Reprodução e desenvolvimento embrionário',
+            'Genética clássica: leis de Mendel'
+          ])},
+          {id:'med-bio-3', label:'3ª série', topics: s([
+            'Evolução: teorias e evidências',
+            'Genética molecular e biotecnologia',
+            'Ecologia de populações e comunidades',
+            'Impactos ambientais e sustentabilidade'
+          ])}
+        ]
+      },
+      {
+        key:'fis', label:'Física', accentVar:'--fis',
+        grades:[
+          {id:'med-fis-1', label:'1ª série', topics: s([
+            'Grandezas e medidas',
+            'Cinemática: movimento e velocidade',
+            'Leis de Newton',
+            'Estática e equilíbrio'
+          ])},
+          {id:'med-fis-2', label:'2ª série', topics: s([
+            'Termologia: calor e temperatura',
+            'Óptica geométrica',
+            'Ondulatória: som e ondas'
+          ])},
+          {id:'med-fis-3', label:'3ª série', topics: s([
+            'Eletrostática e eletrodinâmica',
+            'Magnetismo e eletromagnetismo',
+            'Física moderna: relatividade e quântica'
+          ])}
+        ]
+      },
+      {
+        key:'quim', label:'Química', accentVar:'--quim',
+        grades:[
+          {id:'med-quim-1', label:'1ª série', topics: s([
+            'Estrutura atômica',
+            'Tabela periódica e propriedades',
+            'Ligações químicas',
+            'Funções inorgânicas: ácidos, bases, sais e óxidos'
+          ])},
+          {id:'med-quim-2', label:'2ª série', topics: s([
+            'Cálculo estequiométrico',
+            'Soluções e concentração',
+            'Termoquímica',
+            'Cinética química e equilíbrio'
+          ])},
+          {id:'med-quim-3', label:'3ª série', topics: s([
+            'Eletroquímica: pilhas e eletrólise',
+            'Química orgânica: cadeias e funções',
+            'Radioatividade e química nuclear'
+          ])}
+        ]
+      }
+    ]
+  }
+};
+
+/* build a flat index: gradeId -> {grade, accent, crumb} */
+let gradeIndex = {};
+(function buildIndex(){
+  CURRICULUM.f1.grades.forEach(g => gradeIndex[g.id] = {grade:g, accent:`var(${CURRICULUM.f1.accentVar})`, crumb: CURRICULUM.f1.label});
+  CURRICULUM.f2.grades.forEach(g => gradeIndex[g.id] = {grade:g, accent:`var(${CURRICULUM.f2.accentVar})`, crumb: CURRICULUM.f2.label});
+  CURRICULUM.medio.subjects.forEach(sub=>{
+    sub.grades.forEach(g => gradeIndex[g.id] = {grade:g, accent:`var(${sub.accentVar})`, crumb: `Ensino Médio · ${sub.label}`});
+  });
+})();
+
+/* ============================= STORAGE HELPERS ============================= */
+/* Dentro do Claude.ai, usa window.storage (persistente entre sessões).
+   Fora daqui (ex: hospedado no GitHub Pages), essa API não existe, então
+   cai automaticamente para o localStorage do navegador. */
+const HAS_CLAUDE_STORAGE = typeof window.storage !== 'undefined' && typeof window.storage.get === 'function';
+
+async function safeGet(key){
+  try{
+    if(HAS_CLAUDE_STORAGE){
+      const res = await window.storage.get(key, false);
+      return res ? JSON.parse(res.value) : null;
+    }
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+async function safeSet(key, value){
+  try{
+    if(HAS_CLAUDE_STORAGE){
+      await window.storage.set(key, JSON.stringify(value), false);
+    }else{
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    return true;
+  }catch(e){ console.error('storage set failed', e); return false; }
+}
+
+/* ============================= APP STATE ============================= */
+let profiles = [];
+let currentProfile = null;
+let progress = {};
+
+async function initApp(){
+  profiles = (await safeGet('profiles')) || [];
+  if(profiles.length === 0){
+    profiles = ['Você'];
+    await safeSet('profiles', profiles);
+  }
+  const last = await safeGet('last_profile');
+  currentProfile = (last && profiles.includes(last)) ? last : profiles[0];
+  await safeSet('last_profile', currentProfile);
+  progress = (await safeGet('progress__' + currentProfile)) || {};
+
+  renderHeader();
+  renderStrata();
+  renderStats();
+}
+
+function renderHeader(){
+  document.getElementById('profileName').textContent = currentProfile;
+  document.getElementById('avatarLetter').textContent = currentProfile.charAt(0).toUpperCase();
+}
+
+/* ---- flatten topics regardless of grade shape (flat 'topics' or grouped 'units') ---- */
+function flatTopics(g){
+  return g.units ? g.units.flatMap(u => u.topics) : g.topics;
+}
+
+/* ---- stats ---- */
+function allGrades(){
+  return [...CURRICULUM.f1.grades, ...CURRICULUM.f2.grades, ...CURRICULUM.medio.subjects.flatMap(s=>s.grades)];
+}
+function renderStats(){
+  const grades = allGrades();
+  const totalGrades = grades.length;
+  const contentTopics = grades.flatMap(g => flatTopics(g).filter(t=>t.lesson));
+  const completed = Object.values(progress).filter(p=>p.completed).length;
+  const el = document.getElementById('statsRow');
+  el.innerHTML = `
+    <div><b>${totalGrades}</b>séries mapeadas</div>
+    <div><b>${contentTopics.length}</b>tópicos disponíveis</div>
+    <div><b>${completed}/${contentTopics.length}</b>concluídos por ${currentProfile}</div>
+  `;
+}
+
+/* ============================= STRATA (NAV) ============================= */
+function gradeHasContent(g){ return flatTopics(g).some(t=>t.lesson); }
+function gradePct(g){
+  const topics = flatTopics(g);
+  const withContent = topics.filter(t=>t.lesson);
+  if(withContent.length === 0) return null;
+  let done = 0;
+  topics.forEach((t, idx)=>{
+    if(t.lesson){
+      const key = g.id + '::' + idx;
+      if(progress[key] && progress[key].completed) done++;
+    }
+  });
+  return Math.round((done / withContent.length) * 100);
+}
+
+function gradeCellHtml(g, accentVar){
+  const has = gradeHasContent(g);
+  const pct = gradePct(g);
+  let ringHtml = '';
+  if(has){
+    ringHtml = `<span class="ring" style="--pct:${pct};--accent:var(${accentVar})"><span>${pct}%</span></span>`;
+  }else{
+    ringHtml = `<span class="soon">em breve</span>`;
+  }
+  const count = flatTopics(g).length;
+  return `
+    <button class="grade-cell ${has ? 'has-content' : 'empty'}" style="border-left-color:var(${accentVar})" data-grade="${g.id}">
+      <span class="code">${count} tópico${count>1?'s':''}</span>
+      <span class="lbl">${g.label}</span>
+      ${ringHtml}
+    </button>`;
+}
+
+function renderStrata(){
+  const el = document.getElementById('strata');
+  el.innerHTML = `
+    <div class="stratum" style="border-left:0">
+      <div class="stratum-head">
+        <span class="bar" style="background:var(${CURRICULUM.f1.accentVar})"></span>
+        <h2>${CURRICULUM.f1.label}</h2>
+        <span class="range">${CURRICULUM.f1.range}</span>
+      </div>
+      <div class="cell-row">${CURRICULUM.f1.grades.map(g=>gradeCellHtml(g, CURRICULUM.f1.accentVar)).join('')}</div>
+    </div>
+
+    <div class="stratum">
+      <div class="stratum-head">
+        <span class="bar" style="background:var(${CURRICULUM.f2.accentVar})"></span>
+        <h2>${CURRICULUM.f2.label}</h2>
+        <span class="range">${CURRICULUM.f2.range}</span>
+      </div>
+      <div class="cell-row">${CURRICULUM.f2.grades.map(g=>gradeCellHtml(g, CURRICULUM.f2.accentVar)).join('')}</div>
+    </div>
+
+    <div class="stratum">
+      <div class="stratum-head">
+        <span class="bar" style="background:var(--ink)"></span>
+        <h2>${CURRICULUM.medio.label}</h2>
+        <span class="range">1ª à 3ª série · Biologia, Física e Química</span>
+      </div>
+      ${CURRICULUM.medio.subjects.map(sub => `
+        <div class="subject-row">
+          <span class="subject-label" style="color:var(${sub.accentVar})">${sub.label}</span>
+          <div class="cell-row">${sub.grades.map(g=>gradeCellHtml(g, sub.accentVar)).join('')}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  el.querySelectorAll('.grade-cell').forEach(btn=>{
+    btn.addEventListener('click', ()=> openGrade(btn.dataset.grade));
+  });
+}
+
+/* ============================= PANEL: GRADE VIEW ============================= */
+function topicCardHtml(gradeId, entry, t, idx){
+  if(t.lesson){
+    const key = gradeId + '::' + idx;
+    const done = progress[key] && progress[key].completed;
+    const code = `${gradeId.toUpperCase()}-${String(idx+1).padStart(2,'0')}`;
+    return `
+      <div class="topic-card" data-grade="${gradeId}" data-idx="${idx}" style="--accent:${entry.accent}">
+        <div class="meta">
+          <span class="code">${code}</span>
+          <span class="title">${t.title}</span>
+        </div>
+        <span class="status-chip ${done ? 'done' : 'todo'}">${done ? '✓ concluído' : 'não iniciado'}</span>
+      </div>`;
+  }
+  return `
+    <div class="topic-card locked">
+      <div class="meta">
+        <span class="code">—</span>
+        <span class="title">${t.title}</span>
+      </div>
+      <span class="status-chip soon">em breve</span>
+    </div>`;
+}
+
+function openGrade(gradeId){
+  const entry = gradeIndex[gradeId];
+  const g = entry.grade;
+  const panel = document.getElementById('panel');
+  const has = gradeHasContent(g);
+  const total = flatTopics(g).length;
+
+  let listHtml = '';
+  if(g.units){
+    let idx = 0;
+    listHtml = g.units.map(u=>{
+      const cards = u.topics.map(t=>{
+        const html = topicCardHtml(gradeId, entry, t, idx);
+        idx++;
+        return html;
+      }).join('');
+      return `<div class="unit-head">${u.title}</div>${cards}`;
+    }).join('');
+  }else{
+    listHtml = g.topics.map((t, idx)=> topicCardHtml(gradeId, entry, t, idx)).join('');
+  }
+
+  panel.innerHTML = `
+    <div class="crumb"><button data-action="back-strata">mapa</button> / ${entry.crumb}</div>
+    <h2 class="panel-title">${g.label}</h2>
+    <p class="panel-sub">${total} tópico${total>1?'s':''} nesta série.</p>
+    ${has ? '' : `<div class="notice">O conteúdo desta série ainda está sendo desenvolvido. Os tópicos abaixo mostram o que está planejado.</div>`}
+    <div class="topic-list">${listHtml}</div>
+  `;
+  panel.querySelectorAll('.topic-card:not(.locked)').forEach(card=>{
+    card.addEventListener('click', ()=> openTopic(card.dataset.grade, parseInt(card.dataset.idx)));
+  });
+  const backBtn = panel.querySelector('[data-action="back-strata"]');
+  if(backBtn) backBtn.addEventListener('click', ()=> document.getElementById('strata').scrollIntoView({behavior:'smooth'}));
+
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ============================= EXERCISE LIST (objetivas + discursivas) ============================= */
+function renderExerciseSection(t){
+  if(!t.exercises) return '';
+  const obj = t.exercises.objetivas || [];
+  const disc = t.exercises.discursivas || [];
+  let n = 0;
+
+  const objHtml = obj.map(ex=>{
+    n++;
+    const optsHtml = ex.opts.map((o,i)=> `<div class="ex-opt">${String.fromCharCode(97+i)}) ${o}</div>`).join('');
+    return `
+      <div class="ex-item">
+        <p class="ex-q">${n}. ${ex.q}</p>
+        <div class="ex-opts">${optsHtml}</div>
+        <button type="button" class="reveal-btn" data-original="ver resposta">ver resposta</button>
+        <div class="reveal-content">Resposta: <strong>${String.fromCharCode(97+ex.correct)}</strong> — ${ex.exp}</div>
+      </div>`;
+  }).join('');
+
+  const discHtml = disc.map(ex=>{
+    n++;
+    return `
+      <div class="ex-item">
+        <p class="ex-q">${n}. ${ex.q}</p>
+        <button type="button" class="reveal-btn" data-original="ver resposta esperada">ver resposta esperada</button>
+        <div class="reveal-content">${ex.answer}</div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="exlist">
+      <h3>Lista de exercícios</h3>
+      <p class="quiz-intro">${obj.length} questões objetivas · ${disc.length} questões discursivas</p>
+      ${obj.length ? `<div class="group-label">Questões objetivas</div>${objHtml}` : ''}
+      ${disc.length ? `<div class="group-label">Questões discursivas</div>${discHtml}` : ''}
+    </div>`;
+}
+
+function wireExerciseReveals(panel){
+  panel.querySelectorAll('.reveal-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const content = btn.nextElementSibling;
+      const showing = content.classList.toggle('show');
+      btn.textContent = showing ? 'ocultar resposta' : btn.dataset.original;
+    });
+  });
+}
+
+/* ============================= PANEL: TOPIC VIEW (lesson + quiz) ============================= */
+function openTopic(gradeId, idx){
+  const entry = gradeIndex[gradeId];
+  const g = entry.grade;
+  const t = flatTopics(g)[idx];
+  const key = gradeId + '::' + idx;
+  const prior = progress[key];
+  const code = `${gradeId.toUpperCase()}-${String(idx+1).padStart(2,'0')}`;
+  const panel = document.getElementById('panel');
+
+  const quizHtml = t.quiz.map((q, qi)=>`
+    <div class="question" data-qi="${qi}" data-correct="${q.correct}">
+      <p class="q">${qi+1}. ${q.q}</p>
+      ${q.opts.map((opt,oi)=>`
+        <label class="opt" data-oi="${oi}">
+          <input type="radio" name="q${qi}" value="${oi}">
+          <span>${opt}</span>
+        </label>
+      `).join('')}
+      <div class="explain" data-explain>${q.exp}</div>
+    </div>
+  `).join('');
+
+  panel.innerHTML = `
+    <div class="crumb">
+      <button data-action="back-strata">mapa</button> /
+      <button data-action="back-grade" data-grade="${gradeId}">${g.label}</button>
+    </div>
+    <h2 class="panel-title">${t.title}</h2>
+    <p class="panel-sub" style="font-family:var(--font-mono);color:${entry.accent}">${code}</p>
+
+    <div class="lesson-box">${t.lesson}</div>
+
+    <div class="quiz-box">
+      <h3>Verifique o que aprendeu</h3>
+      <p class="quiz-intro">${t.quiz.length} questões · ${prior ? `última tentativa: ${prior.score}/${prior.total}` : 'ainda não respondido'}</p>
+      <form id="quizForm">
+        ${quizHtml}
+        <div class="quiz-actions">
+          <button type="submit" class="btn">verificar respostas</button>
+          <span class="score-line" id="scoreLine"></span>
+        </div>
+      </form>
+    </div>
+
+    ${renderExerciseSection(t)}
+  `;
+
+  panel.querySelector('[data-action="back-strata"]').addEventListener('click', ()=> document.getElementById('strata').scrollIntoView({behavior:'smooth'}));
+  panel.querySelector('[data-action="back-grade"]').addEventListener('click', (e)=> openGrade(e.target.dataset.grade));
+  wireExerciseReveals(panel);
+
+  const form = document.getElementById('quizForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    let correctCount = 0;
+    const questions = form.querySelectorAll('.question');
+    let allAnswered = true;
+    questions.forEach(qEl=>{
+      const qi = qEl.dataset.qi;
+      const correctIdx = parseInt(qEl.dataset.correct);
+      const selected = qEl.querySelector(`input[name="q${qi}"]:checked`);
+      if(!selected){ allAnswered = false; return; }
+      const selectedIdx = parseInt(selected.value);
+      const opts = qEl.querySelectorAll('.opt');
+      opts.forEach((optEl, oi)=>{
+        optEl.querySelector('input').disabled = true;
+        if(oi === correctIdx) optEl.classList.add('correct');
+        else if(oi === selectedIdx) optEl.classList.add('incorrect');
+      });
+      qEl.querySelector('[data-explain]').classList.add('show');
+      if(selectedIdx === correctIdx) correctCount++;
+    });
+    if(!allAnswered){
+      document.getElementById('scoreLine').textContent = 'responda todas as questões antes de verificar.';
+      return;
+    }
+    document.getElementById('scoreLine').textContent = `você acertou ${correctCount} de ${questions.length}.`;
+    form.querySelector('button[type="submit"]').outerHTML = `<button type="button" class="btn ghost" id="retryBtn">refazer questionário</button>`;
+    document.getElementById('retryBtn').addEventListener('click', ()=> openTopic(gradeId, idx));
+
+    markTopic(gradeId, idx, correctCount, questions.length);
+  });
+
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+async function markTopic(gradeId, idx, score, total){
+  const key = gradeId + '::' + idx;
+  progress[key] = {completed:true, score, total};
+  await safeSet('progress__' + currentProfile, progress);
+  renderStrata();
+  renderStats();
+}
+
+/* ============================= PROFILE SWITCHER ============================= */
+function renderProfileList(){
+  const list = document.getElementById('profileList');
+  list.innerHTML = profiles.map(p => `
+    <div class="profile-item ${p===currentProfile?'active':''}" data-name="${p}">
+      <span>${p}</span>${p===currentProfile ? '<span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-soft)">atual</span>' : ''}
+    </div>
+  `).join('');
+  list.querySelectorAll('.profile-item').forEach(item=>{
+    item.addEventListener('click', ()=> switchProfile(item.dataset.name));
+  });
+}
+
+async function switchProfile(name){
+  currentProfile = name;
+  await safeSet('last_profile', name);
+  progress = (await safeGet('progress__' + name)) || {};
+  renderHeader();
+  renderStrata();
+  renderStats();
+  closeModal();
+  document.getElementById('panel').innerHTML = `<div class="empty-panel">← escolha uma série no mapa acima para começar.</div>`;
+}
+
+function openModal(){
+  renderProfileList();
+  document.getElementById('profileModal').classList.remove('hidden');
+}
+function closeModal(){
+  document.getElementById('profileModal').classList.add('hidden');
+  document.getElementById('newProfileInput').value = '';
+}
+
+document.getElementById('profileBtn').addEventListener('click', openModal);
+document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+document.getElementById('profileModal').addEventListener('click', (e)=>{
+  if(e.target.id === 'profileModal') closeModal();
+});
+document.getElementById('addProfileBtn').addEventListener('click', addProfile);
+document.getElementById('newProfileInput').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') addProfile();
+});
+
+async function addProfile(){
+  const input = document.getElementById('newProfileInput');
+  const name = input.value.trim();
+  if(!name) return;
+  if(!profiles.includes(name)){
+    profiles.push(name);
+    await safeSet('profiles', profiles);
+  }
+  await switchProfile(name);
+}
+
+/* ============================= START ============================= */
+initApp();
+</script>
+</body>
+</html>
